@@ -1,0 +1,264 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ticks": 600,
+  "results": [
+    {
+      "scenario": "shifting",
+      "mode": "legislated",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 15111.2,
+      "dropped": 3665.2,
+      "completion_ratio": {
+        "urgent": 0.9996872960424337,
+        "normal": 0.6815433664913251,
+        "bulk": 0.5363879482537
+      },
+      "urgent_mean_wait": 2.2184495946873026,
+      "mean_wait": 17.97621510217415,
+      "fairness": 0.9357848956687171,
+      "proposals": 36.0,
+      "laws_enacted": 18.8,
+      "laws_expired": 5.2,
+      "laws_repealed": 1.0,
+      "laws_superseded": 9.6,
+      "score": 0.6558334698627135
+    },
+    {
+      "scenario": "shifting",
+      "mode": "fixed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 14640.0,
+      "dropped": 4139.0,
+      "completion_ratio": {
+        "urgent": 0.9227257883942557,
+        "normal": 0.785568957663022,
+        "bulk": 0.44400791368297005
+      },
+      "urgent_mean_wait": 0.0007957713142121051,
+      "mean_wait": 11.287922913542653,
+      "fairness": 0.9270044954809717,
+      "proposals": 0.0,
+      "laws_enacted": 0.0,
+      "laws_expired": 0.0,
+      "laws_repealed": 0.0,
+      "laws_superseded": 0.0,
+      "score": 0.651474172641236
+    },
+    {
+      "scenario": "shifting",
+      "mode": "no_rules",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 15170.8,
+      "dropped": 0.0,
+      "completion_ratio": {
+        "urgent": 0.7137746857609794,
+        "normal": 0.8159731415593559,
+        "bulk": 0.6244462309119594
+      },
+      "urgent_mean_wait": 37.451711785191875,
+      "mean_wait": 46.38977534435505,
+      "fairness": 0.9881950216489152,
+      "proposals": 0.0,
+      "laws_enacted": 0.0,
+      "laws_expired": 0.0,
+      "laws_repealed": 0.0,
+      "laws_superseded": 0.0,
+      "score": 0.33250359645186806
+    },
+    {
+      "scenario": "stable",
+      "mode": "legislated",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 15631.0,
+      "dropped": 0.0,
+      "completion_ratio": {
+        "urgent": 1.0,
+        "normal": 0.999667896600919,
+        "bulk": 0.9993347562076258
+      },
+      "urgent_mean_wait": 0.0,
+      "mean_wait": 0.046333282307902415,
+      "fairness": 0.9999998759336177,
+      "proposals": 0.0,
+      "laws_enacted": 0.0,
+      "laws_expired": 0.0,
+      "laws_repealed": 0.0,
+      "laws_superseded": 0.0,
+      "score": 0.9996426950741382
+    },
+    {
+      "scenario": "stable",
+      "mode": "fixed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 14991.0,
+      "dropped": 643.8,
+      "completion_ratio": {
+        "urgent": 1.0,
+        "normal": 0.9466725570748693,
+        "bulk": 0.9456419650465057
+      },
+      "urgent_mean_wait": 0.0,
+      "mean_wait": 0.010540541164908471,
+      "fairness": 0.9992982026449514,
+      "proposals": 0.0,
+      "laws_enacted": 0.0,
+      "laws_expired": 0.0,
+      "laws_repealed": 0.0,
+      "laws_superseded": 0.0,
+      "score": 0.9583756384156468
+    },
+    {
+      "scenario": "stable",
+      "mode": "no_rules",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 15631.0,
+      "dropped": 0.0,
+      "completion_ratio": {
+        "urgent": 1.0,
+        "normal": 0.9992529425201108,
+        "bulk": 0.9999592335915206
+      },
+      "urgent_mean_wait": 0.006640647870714757,
+      "mean_wait": 0.046333282307902415,
+      "fairness": 0.9999998420533356,
+      "proposals": 0.0,
+      "laws_enacted": 0.0,
+      "laws_expired": 0.0,
+      "laws_repealed": 0.0,
+      "laws_superseded": 0.0,
+      "score": 0.99957627165529
+    },
+    {
+      "scenario": "flood",
+      "mode": "legislated",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 17708.2,
+      "dropped": 10956.4,
+      "completion_ratio": {
+        "urgent": 1.0,
+        "normal": 0.8370254495375538,
+        "bulk": 0.45044358373610904
+      },
+      "urgent_mean_wait": 0.0007805870513230292,
+      "mean_wait": 6.118054934694693,
+      "fairness": 0.9156539152208264,
+      "proposals": 33.2,
+      "laws_enacted": 22.4,
+      "laws_expired": 4.8,
+      "laws_repealed": 4.6,
+      "laws_superseded": 10.0,
+      "score": 0.572959298885666
+    },
+    {
+      "scenario": "flood",
+      "mode": "fixed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 16376.4,
+      "dropped": 12410.8,
+      "completion_ratio": {
+        "urgent": 1.0,
+        "normal": 0.947691996198022,
+        "bulk": 0.33267241528760905
+      },
+      "urgent_mean_wait": 0.0,
+      "mean_wait": 0.027639313585500213,
+      "fairness": 0.8628784747696561,
+      "proposals": 0.0,
+      "laws_enacted": 0.0,
+      "laws_expired": 0.0,
+      "laws_repealed": 0.0,
+      "laws_superseded": 0.0,
+      "score": 0.5003181905382619
+    },
+    {
+      "scenario": "flood",
+      "mode": "no_rules",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ticks": 600,
+      "completed": 18000.0,
+      "dropped": 0.0,
+      "completion_ratio": {
+        "urgent": 0.9998899883248749,
+        "normal": 0.9969453019750345,
+        "bulk": 0.4031394366951672
+      },
+      "urgent_mean_wait": 0.014173428906608351,
+      "mean_wait": 72.71877777777777,
+      "fairness": 0.890429861684131,
+      "proposals": 0.0,
+      "laws_enacted": 0.0,
+      "laws_expired": 0.0,
+      "laws_repealed": 0.0,
+      "laws_superseded": 0.0,
+      "score": 0.5703534371174891
+    }
+  ]
+}
