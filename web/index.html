@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Parliament — agents legislate, laws sunset</title>
+<meta name="description" content="In-browser simulation of the Agent Parliament protocol: programmatic agents propose, debate with evidence, vote under quorum, and laws expire by sunset. No LLM.">
+<link rel="stylesheet" href="parliament.css">
+</head>
+<body>
+<div id="loading" class="loading" role="status" aria-live="polite">
+  <div class="loading-card">
+    <p class="loading-title">Convening parliament…</p>
+    <p class="loading-sub">Registering five members, seeding the shared system, running the comparison counters.</p>
+  </div>
+</div>
+
+<header class="masthead">
+  <div>
+    <h1>Agent Parliament</h1>
+    <p class="lede">Agents legislate over a shared system: propose rules, debate with
+    evidence, vote under quorum — and every law carries a sunset clause.</p>
+    <p class="honest-label">
+      Honest label: this is an <strong>in-browser simulation</strong> mirroring the
+      protocol rules in SPEC.md. The members are <strong>programmatic agents</strong>
+      with hand-written constituency logic. <strong>No LLM</strong> proposes, debates,
+      or votes here. Arrivals are synthetic and seeded; the same seed replays the
+      same load in every mode.
+    </p>
+  </div>
+  <div class="controls" aria-label="Simulation controls">
+    <div class="mode-toggle" role="group" aria-label="Governance mode">
+      <button type="button" class="mode-btn is-active" data-mode="legislated" aria-pressed="true">Legislated</button>
+      <button type="button" class="mode-btn" data-mode="fixed" aria-pressed="false">Fixed rules</button>
+      <button type="button" class="mode-btn" data-mode="no_rules" aria-pressed="false">No rules</button>
+    </div>
+    <div class="transport">
+      <button type="button" id="btn-step">Step 1 tick</button>
+      <button type="button" id="btn-play" aria-pressed="false">Play</button>
+      <button type="button" id="btn-reset">Reset</button>
+    </div>
+    <p class="keys-hint">Keyboard: <kbd>S</kbd> step, <kbd>P</kbd> play/pause,
+    <kbd>R</kbd> reset, <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> switch mode.
+    All controls are reachable with <kbd>Tab</kbd>.</p>
+  </div>
+</header>
+
+<main>
+  <section class="status-strip" aria-label="Current status">
+    <p><span class="status-label">Tick</span> <strong id="stat-tick">0</strong></p>
+    <p><span class="status-label">Conditions</span> <strong id="stat-phase">normal load</strong></p>
+    <p><span class="status-label">Mode</span> <strong id="stat-mode">legislated</strong></p>
+    <p><span class="status-label">Capacity</span> <strong id="stat-capacity">24 / tick</strong></p>
+    <p class="status-wide"><span class="status-label">Status</span>
+      <span id="stat-status" role="status" aria-live="polite">Parliament convened. First session at tick 25.</span></p>
+  </section>
+
+  <section aria-labelledby="floor-heading">
+    <h2 id="floor-heading">The floor — five seats</h2>
+    <p class="section-note">Quorum 60% of registered weight must vote (abstentions count).
+    A proposal passes when yes strictly exceeds 50% of decisive (yes + no) weight.
+    Tallies use registered weight only — a vote claiming more weight still counts
+    for its registered weight, so weight cannot be spoofed.</p>
+    <div id="seats" class="seats"></div>
+  </section>
+
+  <div class="columns">
+    <section aria-labelledby="proposal-heading" class="panel">
+      <h2 id="proposal-heading">Current proposal</h2>
+      <div id="proposal-card">
+        <p class="empty-note">No proposal yet. Sessions sit every 25 ticks in legislated
+        mode; step or play to reach the first session.</p>
+      </div>
+      <h3>Evidence for</h3>
+      <ul id="evidence-for" class="evidence-list"></ul>
+      <h3>Evidence against</h3>
+      <ul id="evidence-against" class="evidence-list"></ul>
+      <h3>Vote tally (registered weight)</h3>
+      <div class="tally" aria-label="Vote tally">
+        <div class="tally-row">
+          <span class="tally-name">Yes</span>
+          <div class="tally-track"><div id="tally-yes" class="tally-fill tally-yes"></div></div>
+          <span id="tally-yes-num" class="tally-num">0.0</span>
+        </div>
+        <div class="tally-row">
+          <span class="tally-name">No</span>
+          <div class="tally-track"><div id="tally-no" class="tally-fill tally-no"></div></div>
+          <span id="tally-no-num" class="tally-num">0.0</span>
+        </div>
+        <div class="tally-row">
+          <span class="tally-name">Abstain</span>
+          <div class="tally-track"><div id="tally-abstain" class="tally-fill tally-abstain"></div></div>
+          <span id="tally-abstain-num" class="tally-num">0.0</span>
+        </div>
+      </div>
+      <p id="tally-verdict" class="verdict">No vote closed yet.</p>
+    </section>
+
+    <section aria-labelledby="system-heading" class="panel">
+      <h2 id="system-heading">Shared system</h2>
+      <p class="section-note">Three request classes queue for one server. Conditions shift
+      every 50 ticks: normal load, then a bulk flood, then an urgent surge, then
+      capacity drops by half — then the cycle repeats.</p>
+      <table class="metrics">
+        <thead>
+          <tr><th scope="col">Class</th><th scope="col">Queue</th><th scope="col">Mean wait</th>
+          <th scope="col">Completed</th><th scope="col">Dropped</th></tr>
+        </thead>
+        <tbody id="metrics-body"></tbody>
+      </table>
+      <div id="queue-bars" aria-hidden="true"></div>
+      <p class="fairness-line">Fairness (Jain index over per-class completion ratios):
+        <strong id="stat-fairness">1.00 — perfectly even so far</strong></p>
+      <p class="fairness-line">Rules in force: <span id="stat-rules">defaults (priority 3/2/1, no reserve, no rate limits)</span></p>
+
+      <h3>Comparison counters — same seeded load, 400 ticks, all three modes</h3>
+      <table class="metrics comparison">
+        <thead>
+          <tr><th scope="col">Mode</th><th scope="col">Completed</th><th scope="col">Dropped</th>
+          <th scope="col">Urgent wait</th><th scope="col">Fairness</th><th scope="col">Laws</th></tr>
+        </thead>
+        <tbody id="comparison-body"></tbody>
+      </table>
+      <p class="section-note">Computed live in your browser by running the miniature
+      simulation three times on the identical arrival stream. Fixed rules are
+      hand-tuned and held constant; no-rules means equal priorities, no limits,
+      no reserve. Under some conditions a baseline honestly beats legislation.</p>
+    </section>
+  </div>
+
+  <section aria-labelledby="lawbook-heading" class="panel">
+    <h2 id="lawbook-heading">Law book</h2>
+    <p class="section-note">Every law sunsets: it expires at its deadline unless
+    re-proposed and re-passed. A newer law on the same key supersedes the older
+    one; a repeal proposal can kill a law early. Nothing here is permanent.</p>
+    <div id="law-book"><p class="empty-note">No laws enacted yet.</p></div>
+  </section>
+
+  <section aria-labelledby="log-heading" class="panel">
+    <h2 id="log-heading">Session log</h2>
+    <ol id="session-log" class="session-log" aria-live="polite"></ol>
+  </section>
+</main>
+
+<footer>
+  <p>Agent Parliament — governance as a protocol. Specification: SPEC.md in the
+  repository (RFC-style, explicitly not an IETF RFC). This page is self-contained:
+  no external resources, no tracking, no network calls.</p>
+</footer>
+
+<script src="parliament.js"></script>
+</body>
+</html>
